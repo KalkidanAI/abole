@@ -1,12 +1,29 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Header } from './components/Header';
 import { ImageUpload } from './components/ImageUpload';
 import { PredictionResult } from './components/PredictionResult';
 import { DiseaseInfoCard } from './components/DiseaseInfoCard';
+import { HomePage } from './pages/HomePage';
+import { ProfilePage } from './pages/ProfilePage';
+import { PodcastPage } from './pages/PodcastPage';
+import { SideHustlePage } from './pages/SideHustlePage';
+import { MarketplacePage } from './pages/MarketplacePage';
 import { predictImage } from './services/api';
 import type { PredictionResponse } from './types';
+import { Home, Camera, Lightbulb, Sprout, Store, User } from 'lucide-react';
 
-function App() {
+type Page = 'home' | 'camera' | 'podcast' | 'sidehustle' | 'marketplace' | 'profile';
+
+const navItems: { id: Page; label: string; icon: typeof Home }[] = [
+  { id: 'home',        label: 'Home',   icon: Home },
+  { id: 'camera',      label: 'Cam',    icon: Camera },
+  { id: 'podcast',     label: 'Tips',   icon: Lightbulb },
+  { id: 'sidehustle',  label: 'Grow',   icon: Sprout },
+  { id: 'marketplace', label: 'Market', icon: Store },
+  { id: 'profile',     label: 'Profile',icon: User },
+];
+
+function CameraPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [result, setResult] = useState<PredictionResponse | null>(null);
@@ -42,38 +59,66 @@ function App() {
   };
 
   return (
+    <div className="page-container">
+      <ImageUpload onImageSelected={handleImageSelected} onAnalyze={handleAnalyze} isLoading={isLoading} selectedImage={previewUrl} />
+      {isLoading && (
+        <div className="loading-indicator">
+          <div className="spinner" />
+          <p>Analyzing leaf image...</p>
+        </div>
+      )}
+      {error && (
+        <div className="error-container">
+          <p className="error-text">{error}</p>
+          <button className="btn btn-secondary" onClick={() => setError(null)}>Dismiss</button>
+        </div>
+      )}
+      {result && (
+        <div className="results-container">
+          <PredictionResult result={result} />
+          <DiseaseInfoCard info={result.disease_info} disclaimer={result.disclaimer} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function App() {
+  const [page, setPage] = useState<Page>('home');
+
+  const renderPage = () => {
+    switch (page) {
+      case 'home':        return <HomePage onNavigate={(p) => setPage(p as Page)} />;
+      case 'camera':      return <CameraPage />;
+      case 'podcast':     return <PodcastPage />;
+      case 'sidehustle':  return <SideHustlePage />;
+      case 'marketplace': return <MarketplacePage />;
+      case 'profile':     return <ProfilePage />;
+      default:            return <HomePage onNavigate={(p) => setPage(p as Page)} />;
+    }
+  };
+
+  return (
     <div className="app">
       <Header />
       <main className="main-content">
         <div className="container">
-          <div className="intro-text">
-            <p>Upload or capture a coffee leaf image to detect diseases including Cercospora, Leaf Rust, Miner, and Phoma. This AI-assisted tool helps Ethiopian coffee farmers identify diseases early.</p>
-          </div>
-          <ImageUpload onImageSelected={handleImageSelected} onAnalyze={handleAnalyze} isLoading={isLoading} selectedImage={previewUrl} />
-          {isLoading && (
-            <div className="loading-indicator">
-              <div className="spinner" />
-              <p>Analyzing leaf image...</p>
-            </div>
-          )}
-          {error && (
-            <div className="error-container">
-              <p className="error-text">{error}</p>
-              <button className="btn btn-secondary" onClick={() => setError(null)}>Dismiss</button>
-            </div>
-          )}
-          {result && (
-            <div className="results-container">
-              <PredictionResult result={result} />
-              <DiseaseInfoCard info={result.disease_info} disclaimer={result.disclaimer} />
-            </div>
-          )}
-          <footer className="footer">
-            <p>AI-assisted analysis, not a confirmed diagnosis. Consult a qualified agronomist for confirmation and treatment recommendations.</p>
-            <p className="footer-sub">Abole - Ethiopian AgTech | Powered by EfficientNet-B0</p>
-          </footer>
+          {renderPage()}
         </div>
       </main>
+      <nav className="bottom-nav">
+        {navItems.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            className={
+av-item }
+            onClick={() => setPage(id)}
+          >
+            <Icon size={22} />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
