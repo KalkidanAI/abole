@@ -1,5 +1,4 @@
-﻿import { Store, Tag, MapPin, Phone, Plus } from 'lucide-react';
-import { useState } from 'react';
+﻿import { useState } from 'react';
 
 const listings = [
   { id:1, title:'Jimma Heirloom Coffee Cherries', price:'45 ETB/kg', seller:'Ato Bekele A.', location:'Jimma', qty:'500 kg available', category:'Cherries' },
@@ -18,7 +17,7 @@ export function MarketplacePage() {
   return (
     <div className="page-container">
       <div className="page-hero marketplace-hero">
-        <Store size={40} color="#00695c" />
+        🏪
         <h2>Marketplace</h2>
         <p>Buy and sell coffee products directly</p>
       </div>
@@ -34,21 +33,21 @@ export function MarketplacePage() {
           <div key={item.id} className="listing-card">
             <div className="listing-top">
               <h4>{item.title}</h4>
-              <span className="listing-price"><Tag size={13}/> {item.price}</span>
+              <span className="listing-price">🏷 {item.price}</span>
             </div>
             <div className="listing-meta">
-              <span><MapPin size={13}/> {item.location}</span>
+              <span>📍 {item.location}</span>
               <span>{item.qty}</span>
             </div>
             <div className="listing-footer">
               <span className="listing-seller">{item.seller}</span>
-              <button className="btn btn-primary listing-btn"><Phone size={14}/> Contact</button>
+              <button className="btn btn-primary listing-btn">📞 Contact</button>
             </div>
           </div>
         ))}
       </div>
 
-      <button className="fab-btn"><Plus size={24}/> Post Listing</button>
+      <button className="fab-btn">+ Post Listing</button>
     </div>
   );
 }

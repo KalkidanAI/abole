@@ -10,17 +10,16 @@ import { SideHustlePage } from './pages/SideHustlePage';
 import { MarketplacePage } from './pages/MarketplacePage';
 import { predictImage } from './services/api';
 import type { PredictionResponse } from './types';
-import { Home, Camera, Lightbulb, Sprout, Store, User } from 'lucide-react';
 
 type Page = 'home' | 'camera' | 'podcast' | 'sidehustle' | 'marketplace' | 'profile';
 
-const navItems: { id: Page; label: string; icon: typeof Home }[] = [
-  { id: 'home',        label: 'Home',   icon: Home },
-  { id: 'camera',      label: 'Cam',    icon: Camera },
-  { id: 'podcast',     label: 'Tips',   icon: Lightbulb },
-  { id: 'sidehustle',  label: 'Grow',   icon: Sprout },
-  { id: 'marketplace', label: 'Market', icon: Store },
-  { id: 'profile',     label: 'Profile',icon: User },
+const navItems: { id: Page; label: string; icon: string }[] = [
+  { id: 'home',        label: 'Home',   icon: '🏠' },
+  { id: 'camera',      label: 'Cam',    icon: '📷' },
+  { id: 'podcast',     label: 'Tips',   icon: '💡' },
+  { id: 'sidehustle',  label: 'Grow',   icon: '🌱' },
+  { id: 'marketplace', label: 'Market', icon: '🏪' },
+  { id: 'profile',     label: 'Profile',icon: '👤' },
 ];
 
 function CameraPage() {
@@ -107,14 +106,14 @@ function App() {
         </div>
       </main>
       <nav className="bottom-nav">
-        {navItems.map(({ id, label, icon: Icon }) => (
+        {navItems.map(({ id, label, icon }) => (
           <button
             key={id}
             className={
 av-item }
             onClick={() => setPage(id)}
           >
-            <Icon size={22} />
+            <span style={{fontSize:'1.3rem'}}>{icon}</span>
             <span>{label}</span>
           </button>
         ))}

@@ -1,5 +1,4 @@
-﻿import { User, MapPin, Phone, Leaf, Award, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+﻿import { useState } from 'react';
 
 export function ProfilePage() {
   const [profile, setProfile] = useState({
@@ -17,9 +16,9 @@ export function ProfilePage() {
   return (
     <div className="page-container">
       <div className="profile-header">
-        <div className="profile-avatar"><User size={48} color="#fff" /></div>
+        <div className="profile-avatar">👤</div>
         <h2>{profile.name}</h2>
-        <p className="profile-location"><MapPin size={14} /> {profile.location}</p>
+        <p className="profile-location">📍 {profile.location}</p>
       </div>
 
       <div className="info-card">
@@ -39,17 +38,17 @@ export function ProfilePage() {
           </div>
         ) : (
           <div className="info-list">
-            <div className="info-row"><Phone size={16}/><span>Phone</span><strong>{profile.phone}</strong></div>
-            <div className="info-row"><Leaf size={16}/><span>Farm Size</span><strong>{profile.farmSize}</strong></div>
-            <div className="info-row"><Leaf size={16}/><span>Varieties</span><strong>{profile.varieties}</strong></div>
-            <div className="info-row"><Award size={16}/><span>Experience</span><strong>{profile.experience}</strong></div>
-            <button className="btn btn-secondary edit-btn" onClick={() => setEditing(true)}>Edit Profile <ChevronRight size={16}/></button>
+            <div className="info-row">📞<span>Phone</span><strong>{profile.phone}</strong></div>
+            <div className="info-row">🌿<span>Farm Size</span><strong>{profile.farmSize}</strong></div>
+            <div className="info-row">🌿<span>Varieties</span><strong>{profile.varieties}</strong></div>
+            <div className="info-row">🏆<span>Experience</span><strong>{profile.experience}</strong></div>
+            <button className="btn btn-secondary edit-btn" onClick={() => setEditing(true)}>Edit Profile →</button>
           </div>
         )}
       </div>
 
       <div className={compliance-card }>
-        <Award size={24} />
+        🏆
         <div>
           <h4>EU Deforestation Regulation</h4>
           <p>{profile.euCompliance ? 'Your farm meets EU DR compliance standards.' : 'Action needed for EU DR compliance.'}</p>

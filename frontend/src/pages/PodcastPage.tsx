@@ -1,5 +1,4 @@
-﻿import { Mic, Play, Pause, Clock, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+﻿import { useState } from 'react';
 
 const episodes = [
   { id:1, title:'Understanding Coffee Leaf Rust in Ethiopia', duration:'18 min', date:'Nov 2024', host:'Dr. Tadesse Woldemariam', playing:false },
@@ -15,7 +14,7 @@ export function PodcastPage() {
   return (
     <div className="page-container">
       <div className="page-hero podcast-hero">
-        <Mic size={40} color="#7b1fa2" />
+        🎙️
         <h2>Abole Podcast</h2>
         <p>Expert advice for Ethiopian coffee farmers</p>
       </div>
@@ -25,14 +24,14 @@ export function PodcastPage() {
           <div key={ep.id} className="episode-card">
             <div className="episode-play" onClick={() => setPlayingId(playingId === ep.id ? null : ep.id)}>
               {playingId === ep.id
-                ? <Pause size={22} color="#7b1fa2" />
-                : <Play size={22} color="#7b1fa2" />}
+                ? ⏸
+                : ▶}
             </div>
             <div className="episode-info">
               <h4>{ep.title}</h4>
               <p className="episode-meta">{ep.host}</p>
               <div className="episode-tags">
-                <span><Clock size={12}/> {ep.duration}</span>
+                <span>⏱ {ep.duration}</span>
                 <span>{ep.date}</span>
               </div>
               {playingId === ep.id && (
