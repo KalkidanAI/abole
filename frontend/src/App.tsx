@@ -109,8 +109,7 @@ function App() {
         {navItems.map(({ id, label, icon }) => (
           <button
             key={id}
-            className={
-av-item }
+            className={`nav-item ${page === id ? "active" : ""}`}
             onClick={() => setPage(id)}
           >
             <span style={{fontSize:'1.3rem'}}>{icon}</span>
